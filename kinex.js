@@ -15,8 +15,6 @@
   Backgrounds: aurora-bg, spot-grid-bg, beam-bg
   Loaders:     arc-loader, dots-loader, skeleton-loader, ripple-loader
 
-  Style any component with CSS variables, e.g. style="--kx-bg:#222;--kx-radius:12px".
-  The full markup for every component is in the KINEX docs / Components folder.
 */
 (() => {
   'use strict';
