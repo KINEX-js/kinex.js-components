@@ -12,7 +12,6 @@
   Text:        liquid-text, press-text, print-text, flap-text, scramble-text, wave-text
   Navigation:  dock-nav, slide-nav, scroll-nav
   Forms:       float-field, otp-field, morph-check
-  Backgrounds: aurora-bg, spot-grid-bg, beam-bg
   Loaders:     arc-loader, dots-loader, skeleton-loader, ripple-loader
 
 */
