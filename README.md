@@ -12,12 +12,12 @@ The library focuses on simplicity, customization and straightforward implementat
 
 ## Features
 
-- **Framework Independent** — Use with standard HTML, CSS and JavaScript projects.
-- **Reusable Components** — Ready-to-use interface components for modern websites.
-- **Animations & Effects** — Add motion and interactive behaviour to web interfaces.
-- **Customizable** — Adapt components to your project's design and requirements.
-- **CDN Integration** — Access and implement individual components without installing a package.
-- **Modular Structure** — Use only the components your project requires.
+- **Framework Independent** ~ Use with standard HTML, CSS and JavaScript projects.
+- **Reusable Components** ~ Ready-to-use interface components for modern websites.
+- **Animations & Effects** ~ Add motion and interactive behaviour to web interfaces.
+- **Customizable** ~ Adapt components to your project's design and requirements.
+- **CDN Integration** ~ Access and implement individual components without installing a package.
+- **Modular Structure** ~ Use only the components your project requires.
 
 ## Getting Started
 
