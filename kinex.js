@@ -1621,9 +1621,7 @@ mask-composite:intersect}
   el.addEventListener("pointermove", onMove, { passive: true });
   el.addEventListener("pointerleave", onLeave);}, `<pre class="kx-ascii__field" aria-hidden="true"></pre>`],
 
-  'liquidglass-bg': [[
-  "kx-liquidglass"],
-  (el) => {
+  'liquidglass-bg': [["kx-liquidglass"], (el) => {
     const css = getComputedStyle(el);
     const restX = parseFloat(css.getPropertyValue("--kx-liquidglass-rest-x")) || 0.66;
     const restY = parseFloat(css.getPropertyValue("--kx-liquidglass-rest-y")) || 0.42;
@@ -1665,7 +1663,14 @@ mask-composite:intersect}
     resize.observe(el);
     visibility.observe(el);
     window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", rest);},],
+    document.documentElement.addEventListener("pointerleave", rest);},
+  
+  `<div class="kx-liquidglass__scene"></div>
+
+  <div class="kx-liquidglass__lens">
+    <div class="kx-liquidglass__scene"></div>
+  </div>`],
+  
 
     /* loaders */
     'arc-loader': [["kx-arc"], null],
