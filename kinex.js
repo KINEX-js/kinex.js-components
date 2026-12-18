@@ -1228,6 +1228,394 @@ mask-composite:intersect}
 
   .kx-liquidglass__scene::after {
     animation: none;}}
+@property --kx-nx {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;}@property --kx-ny {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;}
+.kx-sunset {
+  /* Colors */
+  --kx-sunset-bg: #050706;
+  --kx-sunset-accent: #30d158;
+  --kx-sunset-warm: #ffb27a;
+  --kx-sunset-dusk: #4a3a8c;
+  /* Horizon */
+  --kx-sunset-horizon: 62%;
+  --kx-sunset-sun-size: 34%;
+  --kx-sunset-sun-opacity: 0.55;
+  --kx-sunset-warm-intensity: 26%;
+  --kx-sunset-dusk-intensity: 22%;
+  --kx-sunset-accent-intensity: 20%;
+  --kx-sunset-blur: 24px;
+  /* Atmosphere */
+  --kx-sunset-haze: 0.8;
+  --kx-sunset-vignette: 90%;
+  --kx-sunset-grain: 0.05;
+  /* Motion */
+  --kx-sunset-speed: 18s;
+  --kx-sunset-breathe: 1.07;
+  --kx-sunset-min-opacity: 0.7;
+  /* Interaction */
+  --kx-sunset-parallax: 36px;
+  --kx-sunset-follow: 1.4s;
+  --kx-sunset-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      to bottom,
+      var(--kx-sunset-bg) 0%,
+      color-mix(in srgb, var(--kx-sunset-dusk) var(--kx-sunset-dusk-intensity), var(--kx-sunset-bg)) 38%,
+      color-mix(in srgb, var(--kx-sunset-warm) calc(var(--kx-sunset-warm-intensity) * 0.5), var(--kx-sunset-bg)) var(--kx-sunset-horizon),
+      var(--kx-sunset-bg) 100%
+    );
+  transition:
+    --kx-nx var(--kx-sunset-follow) var(--kx-sunset-ease),
+    --kx-ny var(--kx-sunset-follow) var(--kx-sunset-ease);
+}
+/* Sun glow + horizon haze */
+.kx-sunset::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse var(--kx-sunset-sun-size) calc(var(--kx-sunset-sun-size) * 0.8) at 50% var(--kx-sunset-horizon),
+      color-mix(in srgb, var(--kx-sunset-warm) calc(var(--kx-sunset-sun-opacity) * 100%), transparent),
+      color-mix(in srgb, var(--kx-sunset-warm) var(--kx-sunset-warm-intensity), transparent) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 90% 22% at 50% var(--kx-sunset-horizon),
+      color-mix(in srgb, var(--kx-sunset-warm) calc(var(--kx-sunset-haze) * 30%), transparent),
+      transparent 100%
+    );
+  filter: blur(var(--kx-sunset-blur));
+  transform-origin: 50% var(--kx-sunset-horizon);
+  translate:
+    calc((var(--kx-nx) - 0.5) * var(--kx-sunset-parallax))
+    calc((var(--kx-ny) - 0.5) * var(--kx-sunset-parallax) * 0.4);
+  animation: kx-sunset-breathe var(--kx-sunset-speed) ease-in-out infinite alternate;
+  will-change: transform, translate, opacity;
+}
+
+/* KINEX green accent from below + vignette + faint grain */
+.kx-sunset::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 70% 38% at 50% 108%,
+      color-mix(in srgb, var(--kx-sunset-accent) var(--kx-sunset-accent-intensity), transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 48%,
+      var(--kx-sunset-bg) var(--kx-sunset-vignette)
+    ),
+    repeating-conic-gradient(
+      rgb(255 255 255 / var(--kx-sunset-grain)) 0% 25%,
+      transparent 0% 50%
+    ) 0 0 / 3px 3px;
+  translate:
+    calc((var(--kx-nx) - 0.5) * var(--kx-sunset-parallax) * -0.5)
+    0;
+}
+
+/* Content placed inside the component stays above the effect */
+.kx-sunset > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes kx-sunset-breathe {
+  from {
+    opacity: var(--kx-sunset-min-opacity);
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(var(--kx-sunset-breathe));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-sunset {
+    --kx-sunset-follow: 0.2s;
+  }
+
+  .kx-sunset::before {
+    animation: none;
+  }
+}
+@property --kx-nx {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+@property --kx-ny {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+.kx-noise {
+  /* Colors */
+  --kx-noise-bg: #050706;
+  --kx-noise-accent: #30d158;
+  --kx-noise-light: #9be9b3;
+  --kx-noise-deep: #0b3d1e;
+
+  /* Gradient */
+  --kx-noise-accent-intensity: 34%;
+  --kx-noise-light-intensity: 14%;
+  --kx-noise-deep-intensity: 60%;
+  --kx-noise-blur: 50px;
+  --kx-noise-vignette: 95%;
+
+  /* Noise */
+  --kx-noise-opacity: 0.16;
+  --kx-noise-size: 7px;
+  --kx-noise-speed: 1.2s;
+
+  /* Motion */
+  --kx-noise-speed-drift: 22s;
+  --kx-noise-drift: 8%;
+
+  /* Interaction */
+  --kx-noise-spot-size: 360px;
+  --kx-noise-spot-intensity: 8%;
+  --kx-noise-parallax: 40px;
+  --kx-noise-follow: 1.2s;
+  --kx-noise-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle var(--kx-noise-spot-size) at calc(var(--kx-nx) * 100%) calc(var(--kx-ny) * 100%),
+      color-mix(in srgb, var(--kx-noise-accent) var(--kx-noise-spot-intensity), transparent),
+      transparent 100%
+    ),
+    var(--kx-noise-bg);
+  transition:
+    --kx-nx var(--kx-noise-follow) var(--kx-noise-ease),
+    --kx-ny var(--kx-noise-follow) var(--kx-noise-ease);
+}
+
+/* Soft gradient blobs */
+.kx-noise::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 45% 40% at 22% 20%,
+      color-mix(in srgb, var(--kx-noise-accent) var(--kx-noise-accent-intensity), transparent),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 38% 34% at 78% 28%,
+      color-mix(in srgb, var(--kx-noise-light) var(--kx-noise-light-intensity), transparent),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 60% 85%,
+      color-mix(in srgb, var(--kx-noise-deep) var(--kx-noise-deep-intensity), transparent),
+      transparent 100%
+    );
+  filter: blur(var(--kx-noise-blur));
+  translate:
+    calc((var(--kx-nx) - 0.5) * var(--kx-noise-parallax) * -1)
+    calc((var(--kx-ny) - 0.5) * var(--kx-noise-parallax) * -0.6);
+  animation: kx-noise-drift var(--kx-noise-speed-drift) ease-in-out infinite alternate;
+  will-change: transform, translate;
+}
+
+/* Grain texture + vignette */
+.kx-noise::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--kx-noise-opacity);
+  mix-blend-mode: overlay;
+  background-image:
+    repeating-conic-gradient(from 13deg at 31% 47%, #fff 0 0.7%, #000 0 2.1%, #888 0 3.3%, #000 0 4.9%),
+    repeating-conic-gradient(from 71deg at 67% 23%, #000 0 0.9%, #fff 0 2.6%, #777 0 3.8%, #fff 0 5.3%),
+    repeating-conic-gradient(from 129deg at 44% 78%, #fff 0 1.1%, #222 0 2.4%, #aaa 0 4.1%, #000 0 5.9%);
+  background-size:
+    var(--kx-noise-size) calc(var(--kx-noise-size) * 1.4),
+    calc(var(--kx-noise-size) * 1.7) var(--kx-noise-size),
+    calc(var(--kx-noise-size) * 0.6) calc(var(--kx-noise-size) * 0.9);
+  animation: kx-noise-grain var(--kx-noise-speed) steps(1) infinite;
+  will-change: transform;
+}
+
+/* Content placed inside the component stays above the effect */
+.kx-noise > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes kx-noise-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(var(--kx-noise-drift), calc(var(--kx-noise-drift) * -0.6)) scale(1.06); }
+  100% { transform: translate(calc(var(--kx-noise-drift) * -0.8), calc(var(--kx-noise-drift) * 0.5)) scale(0.97); }
+}
+
+@keyframes kx-noise-grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-7%, 4%); }
+  40%  { transform: translate(5%, -6%); }
+  60%  { transform: translate(-4%, -3%); }
+  80%  { transform: translate(8%, 5%); }
+  100% { transform: translate(-2%, 7%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-noise { --kx-noise-follow: 0.2s; }
+  .kx-noise::before, .kx-noise::after { animation: none; }
+}
+  @property --kx-angle { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --kx-nx { syntax: "<number>"; inherits: true; initial-value: 0.5; }
+@property --kx-ny { syntax: "<number>"; inherits: true; initial-value: 0.5; }
+
+.kx-conic {
+  /* Colors */
+  --kx-conic-bg: #050706;
+  --kx-conic-accent: #30d158;
+  --kx-conic-light: #a8f0bd;
+  --kx-conic-deep: #0b3d1e;
+
+  /* Gradient */
+  --kx-conic-intensity: 38%;
+  --kx-conic-light-intensity: 14%;
+  --kx-conic-size: 150%;
+  --kx-conic-blur: 60px;
+  --kx-conic-opacity: 0.9;
+  --kx-conic-vignette: 85%;
+
+  /* Motion */
+  --kx-conic-speed: 24s;
+
+  /* Interaction */
+  --kx-conic-parallax: 40px;
+  --kx-conic-spot-intensity: 8%;
+  --kx-conic-spot-size: 340px;
+  --kx-conic-follow: 1.2s;
+  --kx-conic-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(circle var(--kx-conic-spot-size) at calc(var(--kx-nx) * 100%) calc(var(--kx-ny) * 100%), color-mix(in srgb, var(--kx-conic-accent) var(--kx-conic-spot-intensity), transparent), transparent 100%),
+    var(--kx-conic-bg);
+  transition: --kx-nx var(--kx-conic-follow) var(--kx-conic-ease), --kx-ny var(--kx-conic-follow) var(--kx-conic-ease);
+}
+
+/* Rotating conic light */
+.kx-conic::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: 50%; left: 50%; width: var(--kx-conic-size); aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(from var(--kx-angle) at 50% 50%,
+    transparent 0deg,
+    color-mix(in srgb, var(--kx-conic-accent) var(--kx-conic-intensity), transparent) 60deg,
+    color-mix(in srgb, var(--kx-conic-light) var(--kx-conic-light-intensity), transparent) 110deg,
+    transparent 170deg,
+    color-mix(in srgb, var(--kx-conic-deep) 70%, transparent) 230deg,
+    color-mix(in srgb, var(--kx-conic-accent) calc(var(--kx-conic-intensity) * 0.6), transparent) 300deg,
+    transparent 360deg);
+  filter: blur(var(--kx-conic-blur));
+  opacity: var(--kx-conic-opacity);
+  translate: calc(-50% + (var(--kx-nx) - 0.5) * var(--kx-conic-parallax) * -1) calc(-50% + (var(--kx-ny) - 0.5) * var(--kx-conic-parallax) * -1);
+  animation: kx-conic-spin var(--kx-conic-speed) linear infinite;
+  will-change: translate;
+}
+
+/* Vignette */
+.kx-conic::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 30%, var(--kx-conic-bg) var(--kx-conic-vignette));
+}
+
+/* Content placed inside the component stays above the effect */
+.kx-conic > * { position: relative; z-index: 2; }
+
+@keyframes kx-conic-spin { to { --kx-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .kx-conic { --kx-conic-follow: 0.2s; }
+  .kx-conic::before { animation: none; }
+}
+  .kx-static {
+  /* Colors */
+  --kx-static-bg: #020507;
+  --kx-static-accent: #1599b8;
+  --kx-static-deep: #0a4a5c;
+  /* KINEX green variant: --kx-static-accent: #30d158; --kx-static-deep: #0b3d1e; */
+
+  /* Rays */
+  --kx-static-angle: 135deg;
+  --kx-static-intensity: 55%;
+  --kx-static-ray-intensity: 38%;
+  --kx-static-ray-2-intensity: 22%;
+  --kx-static-blur: 28px;
+  --kx-static-opacity: 1;
+
+  /* Shape */
+  --kx-static-glow-size: 55%;
+  --kx-static-fade: 80%;
+  --kx-static-vignette: 100%;
+
+  position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate;
+  background-color: var(--kx-static-bg);
+}
+
+/* Diagonal rays */
+.kx-static::before {
+  content: ""; position: absolute; inset: -10%; z-index: 0; pointer-events: none;
+  background: linear-gradient(var(--kx-static-angle),
+    transparent 0%,
+    color-mix(in srgb, var(--kx-static-accent) var(--kx-static-ray-intensity), transparent) 14%,
+    color-mix(in srgb, var(--kx-static-deep) 70%, transparent) 26%,
+    transparent 38%,
+    color-mix(in srgb, var(--kx-static-accent) var(--kx-static-ray-2-intensity), transparent) 52%,
+    transparent 66%,
+    color-mix(in srgb, var(--kx-static-deep) 40%, transparent) 78%,
+    transparent 100%);
+  filter: blur(var(--kx-static-blur));
+  opacity: var(--kx-static-opacity);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent var(--kx-static-fade));
+  mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent var(--kx-static-fade));
+}
+
+/* Top-left glow + vignette */
+.kx-static::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse var(--kx-static-glow-size) 50% at 0% 0%, color-mix(in srgb, var(--kx-static-accent) var(--kx-static-intensity), transparent), transparent 100%),
+    radial-gradient(ellipse at 50% 20%, transparent 40%, var(--kx-static-bg) var(--kx-static-vignette));
+}
+
+/* Content placed inside the component stays above the effect */
+.kx-static > * { position: relative; z-index: 2; }
 
 
 
@@ -1670,6 +2058,59 @@ mask-composite:intersect}
   <div class="kx-liquidglass__lens">
     <div class="kx-liquidglass__scene"></div>
   </div>`],
+  'sunset-gradient-bg':[["kx-sunset"],(el)=>{
+  const clamp = (v) => Math.min(Math.max(v, 0), 1);
+  const set = (x, y) => {
+    el.style.setProperty("--kx-nx", x);
+    el.style.setProperty("--kx-ny", y);
+  };
+  const onMove = (e) => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    set(
+      clamp((e.clientX - r.left) / r.width).toFixed(3),
+      clamp((e.clientY - r.top) / r.height).toFixed(3)
+    );
+  };
+  const onLeave = () => set(0.5, 0.5);
+  window.addEventListener("pointermove", onMove, { passive: true });
+  document.documentElement.addEventListener("pointerleave", onLeave);},],
+  'noise-gradient-bg':[["kx-noise"],(el)=>{const clamp = (v) => Math.min(Math.max(v, 0), 1);
+
+  const set = (x, y) => {
+    el.style.setProperty("--kx-nx", x);
+    el.style.setProperty("--kx-ny", y);
+  };
+
+  const onMove = (e) => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    set(
+      clamp((e.clientX - r.left) / r.width).toFixed(3),
+      clamp((e.clientY - r.top) / r.height).toFixed(3)
+    );
+  }; const onLeave = () => set(0.5, 0.5);
+  window.addEventListener("pointermove", onMove, { passive: true });
+  document.documentElement.addEventListener("pointerleave", onLeave);
+},],
+'conic-gradient-bg':[["kx-conic"],(el)=>{const clamp = (v) => Math.min(Math.max(v, 0), 1);
+  const set = (x, y) => { el.style.setProperty("--kx-nx", x); el.style.setProperty("--kx-ny", y); };
+
+  const onMove = (e) => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    set(clamp((e.clientX - r.left) / r.width).toFixed(3), clamp((e.clientY - r.top) / r.height).toFixed(3));
+  };
+  const onLeave = () => set(0.5, 0.5);
+
+  window.addEventListener("pointermove", onMove, { passive: true });
+  document.documentElement.addEventListener("pointerleave", onLeave);
+},],
+'static-gradient-bg': [
+    ["kx-static"],
+    () => {}
+],
+
   
 
     /* loaders */
